@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head>
+<head><meta name="robots" content="noindex">
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WN48W48Z"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -12,16 +12,16 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#22361d">
 <title>페이지를 찾을 수 없어요 | 일랜시아노트</title>
-<meta name="description" content="일랜시아 모바일을 처음 하는 분을 위한 용어 사전. 어빌리티, 전직, 스킬북, 생활 직업, 파티 던전, AI 모드, 로랜시아 등 자주 나오는 말의 뜻을 쉽게 정리했어요.">
+<meta name="description" content="찾는 페이지가 없어요.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="robots" content="noindex">
+<link rel="canonical" href="https://elancianote.com/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="일랜시아노트">
-<meta property="og:title" content="일랜시아 모바일 용어 사전: 어빌리티·전직·AI 모드 뜻 정리 | 일랜시아노트">
-<meta property="og:description" content="일랜시아 모바일을 처음 하는 분을 위한 용어 사전. 어빌리티, 전직, 스킬북, 생활 직업, 파티 던전, AI 모드, 로랜시아 등 자주 나오는 말의 뜻을 쉽게 정리했어요.">
-<meta property="og:url" content="https://elancianote.com/glossary/">
+<meta property="og:title" content="페이지를 찾을 수 없어요 | 일랜시아노트">
+<meta property="og:description" content="찾는 페이지가 없어요.">
+<meta property="og:url" content="https://elancianote.com/">
 <meta property="og:image" content="https://elancianote.com/img/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,7 +68,7 @@
 @media(max-width:860px){.hd{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:6px;gap:8px 16px}.hd .navlinks,.hd .nav{display:flex!important;order:3;flex-basis:100%;margin:0 -8px}.hd .nav a{padding:6px 10px;font-size:14px;flex:none}}@media(max-width:1000px){.art{grid-template-columns:minmax(0,1fr)}.side2{position:static}}
 @media(max-width:600px){.jobhead{grid-template-columns:minmax(0,1fr)}.jobhead img{max-width:260px}.grid2c{grid-template-columns:minmax(0,1fr)}}
 /* ===== ELANCIA THEME: parchment · meadow · wood · gold ===== */
-:root{color-scheme:light;--bg:#f4eedd;--bg2:#ece3cc;--card:#fffbf1;--card2:#f7efdb;--line:#e2d5b3;--line2:#cfbd92;--ink:#2a2416;--sub:#5a5140;--dim:#8a7e63;--gold:#d29b2e;--gold2:#a8761c;--goldtx:#8a5d0e;--jade:#3f7a35;--sky:#2b6ea6;--red:#b43a2c;--forest:#22361d;--forest2:#2f4a28;--cream:#f3ead2;--leaf:#5d8c3e}
+:root{color-scheme:light;--bg:#f4eedd;--bg2:#ece3cc;--card:#fffbf1;--card2:#f7efdb;--line:#e2d5b3;--line2:#cfbd92;--ink:#2a2416;--sub:#5a5140;--dim:#6e6450;--gold:#d29b2e;--gold2:#a8761c;--goldtx:#8a5d0e;--jade:#3f7a35;--sky:#2b6ea6;--red:#b43a2c;--forest:#22361d;--forest2:#2f4a28;--cream:#f3ead2;--leaf:#5d8c3e}
 html{background:var(--bg)}
 body{background:radial-gradient(1200px 500px at 85% -10%,rgb(210 155 46/.10),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgb(93 140 62/.08),transparent 60%),var(--bg);color:var(--ink)}
 ::selection{background:#f1d48f;color:#2a2416}
@@ -183,7 +183,28 @@ footer p,footer li,footer span{color:#b9ae8f}
 .hero .eyebrow{background:rgb(20 30 16/.55)!important;border-color:rgb(240 213 143/.55)!important;color:#ffe3a0!important;font-family:"Galmuri11",var(--font)}
 .hero .eyebrow i{background:#8fd16a!important}
 .hero h1 em,.hero h1 span,.hero h1 b{color:#f2c45a}
+
+/* page hero image */
+.phero.hasimg{position:relative;overflow:hidden}
+.phero.hasimg::after{content:"";position:absolute;right:0;top:0;bottom:0;width:46%;background:var(--pimg) center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%);opacity:.75;pointer-events:none}
+.phero.hasimg .wrap{position:relative;z-index:1}
+@media(max-width:760px){.phero.hasimg::after{width:100%;opacity:.22;-webkit-mask-image:none;mask-image:none}.phero.hasimg h1,.phero.hasimg p.sub{text-shadow:0 1px 3px rgb(0 0 0/.6)}}
+/* readable small labels */
+.gd,.tg,.fail,.live,.tag{font-size:12.5px!important}
+/* mobile: tables -> cards */
+@media(max-width:600px){
+ .tbl table.stk,.tbl table.stk tbody,.tbl table.stk tr,.tbl table.stk td{display:block;width:100%}
+ .tbl table.stk thead{display:none}
+ .tbl table.stk tr{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:0 0 8px;padding:6px 10px}
+ .tbl table.stk td{border:0!important;padding:4px 0!important;display:flex;gap:10px;justify-content:space-between;text-align:right;font-size:14.5px}
+ .tbl table.stk td::before{content:attr(data-l);flex:0 0 auto;max-width:42%;text-align:left;font-weight:700;color:var(--sub);font-size:13px}
+ .tbl table.stk td:first-child{font-size:16px;font-weight:800;justify-content:flex-start;text-align:left;border-bottom:1px dashed var(--line)!important;padding-bottom:6px!important;margin-bottom:2px}
+ .tbl table.stk td:first-child::before{display:none}
+
+}
+.dbar .sp{color:#5a5140!important}.sbd .gd,.icd .gd{font-size:12.5px}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://elancianote.com/"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -193,19 +214,49 @@ footer p,footer li,footer span{color:#b9ae8f}
       <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 1 25 13 13 25 1 13Z" fill="#d9b15f"/><path d="M13 6 20 13 13 20 6 13Z" fill="#0e1013"/><path d="M13 9.5 16.5 13 13 16.5 9.5 13Z" fill="#d9b15f"/></svg>
       <span><b>일랜시아노트</b><small>ELANCIA NOTE</small></span>
     </a>
-    <nav class="nav navlinks" aria-label="주요 메뉴"><a href="/jobs/">직업 도감</a><a href="/recommend/">직업 추천</a><a href="/precreate/">사전 생성</a><a href="/release/">출시일</a><a href="/coupon/">쿠폰·보상</a><a href="/guide/">초보 가이드</a><a href="/compare/">원작 비교</a><a href="/replay/">리플레이·ER</a><a href="/video/">공략 영상</a><a href="/faq/">FAQ</a></nav>
-    <a class="hdcta" href="https://play.gameduo.net/el" target="_blank" rel="noopener">사전예약</a>
+    <nav class="nav navlinks" aria-label="주요 메뉴"><a href="/coupon/">쿠폰·보상</a><a href="/guide/">초보 가이드</a><a href="/recommend/">직업 추천</a><a href="/mastery/">직업 숙련</a><a href="/quests/">히든 퀘스트</a><a href="/boss/">보스 시간표</a><a href="/growth/">사냥터·육성</a><a href="/avatar/">코디</a><a href="/jobs/">직업 도감</a><a href="/events/">이벤트</a><a href="/map/">사냥터 지도</a><a href="/items/">아이템 도감</a><a href="/collect/">수집</a><a href="/faq/">FAQ</a></nav>
+    <a class="hdcta" href="https://play.gameduo.net/el" target="_blank" rel="noopener">게임 받기</a>
   </div>
 </header>
-<div class="dbar"><div class="wrap"><b id="dd">D-4</b><span id="ddt">12월 1일(화) 오전 11시 정식 출시</span><a href="/precreate/">캐릭터 사전 생성 진행 중</a><span class="sp">최종 업데이트 2026.11.27</span></div></div>
-
-<style>.gl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:0;margin:0 0 8px;border:1px solid var(--line);border-radius:12px;overflow:hidden}.gl dt,.gl dd{margin:0;padding:12px 14px;border-bottom:1px solid var(--line)}.gl dt{font-weight:700;background:var(--card)}.gl dd{color:#d3d8e0}.gl dt:last-of-type,.gl dd:last-of-type{border-bottom:0}@media(max-width:600px){.gl{grid-template-columns:minmax(0,1fr)}.gl dt{border-bottom:0;padding-bottom:4px}}</style>
-<div class="wrap" id="main" style="padding:70px 0 90px;text-align:center"><p style="font-size:56px;font-weight:900;color:var(--gold);margin:0;font-family:Galmuri11,var(--font)">404</p><h1 style="margin:8px 0 10px">찾는 페이지가 없어요</h1><p style="color:var(--sub);margin:0 0 24px">주소가 바뀌었거나 아직 준비 중인 페이지예요.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn pri sm" href="/">홈으로</a><a class="btn sec sm" href="/jobs/">직업 도감</a><a class="btn sec sm" href="/coupon/">쿠폰</a><a class="btn sec sm" href="/guide/">초보 가이드</a></div></div>
-<footer>
+<div class="dbar"><div class="wrap"><b id="dd">D-4</b><span id="ddt">12월 1일(화) 오전 11시 정식 출시</span><a href="/events/">출시 이벤트 총정리 (출석·패스·상점)</a><span class="sp">최종 업데이트 2026.12.01 14:40</span></div></div>
+<section class="phero"><div class="wrap"><nav class="crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/404/">404</a></nav><h1>페이지를 찾을 수 없어요</h1><p class="sub">404 · 주소를 다시 확인해 주세요.</p></div></section><div class="wrap art" id="main"><main><p>주소가 바뀌었거나 아직 준비 중인 페이지예요. 아래에서 찾아보세요.</p><div class="qp" style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0"><a href="/coupon/" style="padding:9px 14px;border-radius:99px;border:1px solid var(--gold);text-decoration:none;font-weight:700">쿠폰·보상</a><a href="/guide/" style="padding:9px 14px;border-radius:99px;border:1px solid var(--gold);text-decoration:none;font-weight:700">초보 가이드</a><a href="/recommend/" style="padding:9px 14px;border-radius:99px;border:1px solid var(--gold);text-decoration:none;font-weight:700">직업 추천</a><a href="/mastery/" style="padding:9px 14px;border-radius:99px;border:1px solid var(--gold);text-decoration:none;font-weight:700">직업 숙련</a><a href="/quests/" style="padding:9px 14px;border-radius:99px;border:1px solid var(--gold);text-decoration:none;font-weight:700">히든 퀘스트</a><a href="/boss/" style="padding:9px 14px;border-radius:99px;border:1px solid var(--gold);text-decoration:none;font-weight:700">보스 시간표</a><a href="/growth/" style="padding:9px 14px;border-radius:99px;border:1px solid var(--gold);text-decoration:none;font-weight:700">사냥터·육성</a><a href="/avatar/" style="padding:9px 14px;border-radius:99px;border:1px solid var(--gold);text-decoration:none;font-weight:700">코디</a><a href="/jobs/" style="padding:9px 14px;border-radius:99px;border:1px solid var(--gold);text-decoration:none;font-weight:700">직업 도감</a><a href="/events/" style="padding:9px 14px;border-radius:99px;border:1px solid var(--gold);text-decoration:none;font-weight:700">이벤트</a><a href="/map/" style="padding:9px 14px;border-radius:99px;border:1px solid var(--gold);text-decoration:none;font-weight:700">사냥터 지도</a><a href="/items/" style="padding:9px 14px;border-radius:99px;border:1px solid var(--gold);text-decoration:none;font-weight:700">아이템 도감</a><a href="/collect/" style="padding:9px 14px;border-radius:99px;border:1px solid var(--gold);text-decoration:none;font-weight:700">수집</a><a href="/faq/" style="padding:9px 14px;border-radius:99px;border:1px solid var(--gold);text-decoration:none;font-weight:700">FAQ</a></div></main><aside class="side2">
+  <div class="cta-box"><b>12월 1일 정식 출시!</b><p>처음이라면 <a href="/ability/" style="color:var(--sky)">전직 방법</a>과 <a href="/events/" style="color:var(--sky)">출석·패스 이벤트</a>부터 챙기세요.</p><a class="btn pri sm" href="https://play.gameduo.net/el" target="_blank" rel="noopener">게임 다운로드 ↗</a></div>
+  <div class="panel"><div class="ph"><h3>바로가기</h3></div><div class="pb links">
+    <a href="/test/"><b>🎯 나에게 맞는 직업 테스트</b><span>›</span></a>
+    <a href="/quiz/"><b>🧠 오늘의 퀴즈 · 출석 도장</b><span>›</span></a>
+    <a href="/guide/"><b>🔥 첫날 초보 가이드</b><span>›</span></a>
+    <a href="/growth/"><b>🔥 레벨업 · 육성 공략</b><span>›</span></a>
+    <a href="/quests/"><b>🔥 히든 퀘스트 정답</b><span>›</span></a>
+    <a href="/mastery/"><b>🔥 직업 숙련(JP) 7종</b><span>›</span></a>
+    <a href="/fishing/"><b>🎣 낚시 공략</b><span>›</span></a>
+    <a href="/recommend/"><b>🔥 나에게 맞는 직업</b><span>›</span></a>
+    <a href="/jobs/"><b>🔥 직업 도감 15종</b><span>›</span></a>
+    <a href="/coupon/"><b>쿠폰 · 사전예약 보상</b><span>›</span></a>
+    <a href="/map/"><b>사냥터 순서 · 지도</b><span>›</span></a>
+    <a href="/monsters/"><b>몬스터 도감 · 코인 수집</b><span>›</span></a>
+    <a href="/streamers/"><b>방송인 서버 정리</b><span>›</span></a>
+    <a href="/avatar/"><b>👗 코디 시뮬레이터 (입혀보기)</b><span>›</span></a>
+    <a href="/events/"><b>출시 이벤트 총정리</b><span>›</span></a>
+    <a href="/ability/"><b>어빌리티 · 전직 조건</b><span>›</span></a>
+    <a href="/items/"><b>아이템 도감 (검색)</b><span>›</span></a>
+    <a href="/collect/"><b>수집 플래너 · 효과 합계</b><span>›</span></a>
+    <a href="/craft/#rev"><b>제작 재료표 · 재료로 찾기</b><span>›</span></a>
+    <a href="/boss/"><b>보스 타이머</b><span>›</span></a>
+    <a href="/trade/"><b>거래 계산기 (수수료)</b><span>›</span></a>
+    <a href="/backup/"><b>내 기록 백업 · 복원</b><span>›</span></a>
+    <a href="/skillbook/"><b>스킬북 · 남은 재료 계산</b><span>›</span></a>
+    <a href="/lifecraft/"><b>보석 · 포션 · 요리 제작</b><span>›</span></a>
+    <a href="/shop/"><b>상점 · 소환 계산기</b><span>›</span></a>
+    <a href="/wardrobe/"><b>의상실 보너스 · 기록</b><span>›</span></a>
+    <a href="/glossary/"><b>용어 사전</b><span>›</span></a>
+    <a href="/replay/"><b>일랜시아 시리즈 · 리플레이</b><span>›</span></a>
+    <a href="/#tools"><b>생활 직업 계산기 · 숙제</b><span>›</span></a>
+  </div></div>
+</aside></div><footer>
   <div class="wrap">
     <div><h4>일랜시아노트 · 일랜시아 모바일 비공식 가이드</h4>
       <p style="margin:0">비공식 팬 사이트로 넥슨코리아, 게임듀오와 관련이 없어요. 게임 이름·이미지의 권리는 각 권리자에게 있으며 요청 시 즉시 삭제합니다. 게임 이미지 © NEXON Korea Corp. &amp; GAMEDUO Inc.</p></div>
-    <div><h4>바로가기</h4><ul><li><a href="/jobs/">직업 도감</a></li><li><a href="/recommend/">직업 추천</a></li><li><a href="/precreate/">사전 생성</a></li><li><a href="/release/">출시일</a></li><li><a href="/coupon/">쿠폰·보상</a></li><li><a href="/guide/">초보 가이드</a></li><li><a href="/compare/">원작 비교</a></li><li><a href="/replay/">리플레이·ER</a></li><li><a href="/video/">공략 영상</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
+    <div><h4>바로가기</h4><ul><li><a href="/coupon/">쿠폰·보상</a></li><li><a href="/guide/">초보 가이드</a></li><li><a href="/recommend/">직업 추천</a></li><li><a href="/mastery/">직업 숙련</a></li><li><a href="/quests/">히든 퀘스트</a></li><li><a href="/boss/">보스 시간표</a></li><li><a href="/growth/">사냥터·육성</a></li><li><a href="/avatar/">코디</a></li><li><a href="/jobs/">직업 도감</a></li><li><a href="/events/">이벤트</a></li><li><a href="/map/">사냥터 지도</a></li><li><a href="/items/">아이템 도감</a></li><li><a href="/collect/">수집</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
     <div><h4>정보</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/terms/">이용약관</a></li><li><a href="/contact/">문의하기</a></li></ul></div>
   </div>
 </footer>
@@ -216,6 +267,7 @@ footer p,footer li,footer span{color:#b9ae8f}
 var T=new Date("2026-12-01T11:00:00+09:00"),n=new Date(),d=Math.ceil((T-n)/864e5),dd=document.getElementById("dd"),dt=document.getElementById("ddt");
 if(dd){if(n>=T){dd.textContent="출시";dt.textContent="일랜시아 모바일 정식 서비스 중";}else if(d<=1&&T.toDateString()===new Date(n.getTime()).toDateString()){dd.textContent="D-DAY";}else{dd.textContent="D-"+d;}}
 function toast(m){var t=document.getElementById("toast");if(!t)return;t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},1600);}
+document.querySelectorAll(".tbl table").forEach(function(t){var h=[].map.call(t.querySelectorAll("thead th"),function(x){return x.textContent.trim()});if(h.length<3)return;t.classList.add("stk");t.querySelectorAll("tbody tr").forEach(function(r){[].forEach.call(r.children,function(c,i){c.setAttribute("data-l",h[i]||"")})})});
 window.elCopy=function(s){(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){toast("복사했어요")},function(){prompt("아래 내용을 복사하세요",s)});};
 document.querySelectorAll("[data-share]").forEach(function(b){b.addEventListener("click",function(){var u=location.href.split("#")[0],ti=document.title;if(b.dataset.share==="native"&&navigator.share){navigator.share({title:ti,url:u}).catch(function(){});}else{elCopy(u);}});});
 var p=location.pathname;document.querySelectorAll(".bnav a").forEach(function(a){var h=a.getAttribute("href");if(h==="/"?p==="/":p.indexOf(h)===0)a.classList.add("on");});
