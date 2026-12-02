@@ -104,3 +104,12 @@ im=bg("gallery/gear.webp",blur=6,dark=1.0);d=ImageDraw.Draw(im)
 spr(im,Image.open(IT[62]).convert("RGBA"),300,(470,10),glow=(200,140,255))
 for i,k in enumerate([112,119,116,121]):icon(im,k,84,(40+i*100,70))
 title(im,"제작 재료표","82종 원재료 계산");save(im,"craft")
+
+# 13 fishing
+im=bg("gallery/fishing.webp",dark=0.5,pos=0.5);d=ImageDraw.Draw(im)
+for i,k in enumerate([12,87,63]):icon(im,k,110,(470+i*105,60+i*30))
+chip(d,(36,30),"낚시터 7곳 · 미끼 200개",bgc=(31,138,76));title(im,"낚시 공략","낚싯대 받기 → 자연인");save(im,"fishing")
+# og 1200x630
+for n in ["coupon","guide","recommend","mastery","quests","boss","growth","avatar","shop","events","collect","craft","fishing"]:
+    im=Image.open(OUT+n+".webp").convert("RGB").resize((1200,750),Image.LANCZOS).crop((0,60,1200,690))
+    os.makedirs(R+"og",exist_ok=True);im.save(R+"og/"+n+".jpg",quality=85)
