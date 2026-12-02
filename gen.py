@@ -756,6 +756,11 @@ exec(open("/home/claude/elancia/growth_gen.py").read())
 exec(open("/home/claude/elancia/quest_gen.py").read())
 exec(open("/home/claude/elancia/mastery_gen.py").read())
 exec(open("/home/claude/elancia/fish_gen.py").read())
+
+# ---------- 404 ----------
+_h=head("페이지를 찾을 수 없어요 | 일랜시아노트","찾는 페이지가 없어요.","/").replace('<head>','<head><meta name="robots" content="noindex">',1)
+_b='<div class="wrap art" id="main"><main><p>주소가 바뀌었거나 아직 준비 중인 페이지예요. 아래에서 찾아보세요.</p><div class="qp" style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0">'+''.join('<a href="%s" style="padding:9px 14px;border-radius:99px;border:1px solid var(--gold);text-decoration:none;font-weight:700">%s</a>'%(u,n) for u,n in NAV)+'</div></main>'+SIDE+'</div>'
+open("404.html","w").write(_h+phero("/404/","페이지를 찾을 수 없어요","404 · 주소를 다시 확인해 주세요.")+_b+FOOT)
 # ---------- 사이트맵 ----------
 def pri(p): return "1.0" if p=="/" else ("0.9" if p.count("/")==2 else "0.7")
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f'  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod><changefreq>daily</changefreq><priority>{pri(p)}</priority></url>\n' for p in pages) + '</urlset>\n'
