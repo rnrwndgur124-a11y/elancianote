@@ -3,7 +3,10 @@
 import os, json, html
 
 SITE = "https://elancianote.com"
-TODAY = "2026-11-27"
+import datetime as _dt
+_NOW=_dt.datetime.now(_dt.timezone.utc).replace(tzinfo=None)+_dt.timedelta(hours=9)
+TODAY = _NOW.strftime("%Y-%m-%d")
+UPDSTAMP = _NOW.strftime("%Y.%m.%d %H:%M")
 E = html.escape
 
 # ---------- 공통 데이터 ----------
@@ -200,7 +203,7 @@ def head(title, desc, path, extra_ld=None, img="/img/hero.jpg"):
     <a class="hdcta" href="https://play.gameduo.net/el" target="_blank" rel="noopener">게임 받기</a>
   </div>
 </header>
-<div class="dbar"><div class="wrap"><b id="dd">D-4</b><span id="ddt">12월 1일(화) 오전 11시 정식 출시</span><a href="/events/">출시 이벤트 총정리 (출석·패스·상점)</a><span class="sp">최종 업데이트 2026.12.01 14:40</span></div></div>
+<div class="dbar"><div class="wrap"><b>🎁 쿠폰</b><span><a href="/coupon/"><strong>ELOPEN1201</strong></a> 힐링포션 200개 · 12/15까지 · 게임 허브 '코드 교환'</span><span class="sp">최종 업데이트 """+UPDSTAMP+"""</span></div></div>
 """
 
 CRUMB_NAMES = {"/events/":"출시 이벤트","/shop/":"상점·소환","/wardrobe/":"의상실","/ability/":"어빌리티·전직","/craft/":"제작 재료표","/skillbook/":"스킬북","/lifecraft/":"생활 제작","/items/":"아이템 도감","/collect/":"수집 플래너","/boss/":"보스 타이머","/trade/":"거래 계산기","/backup/":"백업·복원","/about/":"사이트 소개","/privacy/":"개인정보처리방침","/terms/":"이용약관","/contact/":"문의하기","/replay/":"일랜시아 시리즈","/glossary/":"용어 사전","/precreate/":"캐릭터 사전 생성","/launch/":"출시 당일 정리","/jobs/":"직업 도감","/recommend/":"직업 추천","/release/":"출시일","/coupon/":"쿠폰·보상","/guide/":"초보 가이드","/compare/":"원작 비교","/video/":"공략 영상","/faq/":"자주 묻는 질문","/fishing/":"낚시 공략","/growth/":"육성 공략","/quests/":"히든 퀘스트","/mastery/":"직업 숙련","/map/":"사냥터 지도","/streamers/":"방송인·서버","/avatar/":"코디 입혀보기","/test/":"직업 테스트","/quiz/":"오늘의 퀴즈","/monsters/":"몬스터 코인"}
@@ -432,12 +435,15 @@ write(path, head("일랜시아 모바일 출시일: 12월 1일 오전 11시, 사
 # ---------- 쿠폰·보상 ----------
 path="/coupon/"; pages.append(path)
 qas=[("게임 허브 일일 보상은 뭔가요?","게임듀오 공식 게임 허브(hub.el.gameduo.net)에 로그인하면 14일 동안 매일 무료 보상을 받을 수 있어요. 별의 영혼, 갈리드, 펫·탈것 소환권, 강화 주문서 등이 게임 안 우편으로 와요."),
-("일랜시아 모바일 쿠폰이 있나요?","아직 공식으로 확인된 쿠폰은 없어요. 공개되면 이 페이지에 가장 먼저 올릴게요."),("사전예약 보상은 무엇인가요?","탈것 '비눗방울', 꽃무늬 의상 세트(소매 상의·반바지), 초반 성장 도움 세트, 미끼 100개예요."),("사전예약을 안 해도 보상을 받나요?","공식 안내에 따르면 출시 후 모든 신규 모험가에게 계정당 1회 우편으로 지급돼요.")]
+("일랜시아 모바일 쿠폰이 있나요?","네. 출시 기념 공식 쿠폰 ELOPEN1201 (힐링포션 2ml 200개)이 12월 15일까지예요. 게임 안이 아니라 공식 게임 허브(hub.el.gameduo.net)의 '코드 교환' 메뉴에서 입력하고, 보상은 게임 안 우편으로 와요."),("쿠폰은 어디에 입력하나요?","게임 안 설정이 아니라 공식 게임 허브(hub.el.gameduo.net)에 로그인한 뒤 '코드 교환' 메뉴에 입력해요. 입력 후 게임에 들어가 우편함에서 받으세요."),("사전예약 보상은 무엇인가요?","탈것 '비눗방울', 꽃무늬 의상 세트(소매 상의·반바지), 초반 성장 도움 세트, 미끼 100개예요."),("사전예약을 안 해도 보상을 받나요?","공식 안내에 따르면 출시 후 모든 신규 모험가에게 계정당 1회 우편으로 지급돼요.")]
 rw=[("bubble","탈것 '비눗방울'","사전예약 한정 클래식 탈것"),("flower","꽃무늬 의상 세트","꽃무늬 소매 상의 + 꽃무늬 반바지"),("starter","초반 성장 도움 세트","물약과 낚싯대·곡괭이 등 초반 도구"),("bait","미끼 100개","낚시를 바로 시작할 수 있어요")]
 rwh="".join(f'<div class="box" style="padding:0;overflow:hidden"><img src="/img/reward/{k}.webp" alt="{n}" style="width:100%;aspect-ratio:16/9;object-fit:cover"><div style="padding:12px 14px"><b>{n}</b><p>{d}</p></div></div>' for k,n,d in rw)
 write(path, head("일랜시아 모바일 쿠폰·게임 허브 일일 보상·사전예약 보상 총정리 | 일랜시아노트","일랜시아 모바일 쿠폰 코드와 사전예약 보상(비눗방울 탈것, 꽃무늬 의상, 성장 도움 세트, 미끼 100개) 정리. 공식 확인된 쿠폰만 올려요.",path,[faq_ld(qas)]) + phero(path,"일랜시아 모바일 쿠폰 · 사전예약 보상","공식 채널에서 확인된 쿠폰만 올려요. 북마크해 두면 새 쿠폰을 가장 빨리 확인할 수 있어요.") + f"""
 <div class="wrap art" id="main"><main>
-<h2>쿠폰 코드</h2><div class="empty">아직 공식 확인된 쿠폰이 없어요. 출시 후 공개되면 이곳에 가장 먼저 올릴게요.</div>
+<h2>쿠폰 코드</h2>
+<div class="box" style="margin:10px 0;border:2px solid var(--gold)"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-size:1.6em;font-weight:900;letter-spacing:1px;font-family:monospace" id="cpn1">ELOPEN1201</span><button type="button" class="btn sm" onclick="navigator.clipboard.writeText('ELOPEN1201');this.textContent='복사됨 ✓'" style="padding:8px 14px;border-radius:9px;font-weight:800">복사</button><span class="tag" style="background:#e0412f;color:#fff">12/15까지</span></div>
+<p style="margin:8px 0 0">🎁 <strong>힐링포션(2ml) 200개</strong> · 모든 이용자 · 계정당 1회<br>📍 입력하는 곳: <a href="https://hub.el.gameduo.net" target="_blank" rel="noopener" style="color:var(--sky)"><strong>공식 게임 허브</strong></a> → <strong>코드 교환</strong> (게임 안이 아니에요) → 게임 우편함에서 받기<br><small>출시 하루 만에 애플 앱스토어 매출 2위 기념 쿠폰 · 게임듀오 보도자료 기준</small></p></div>
+<p>허브에 들어간 김에 <b>14일 출석 보상</b>도 같이 받으세요. 새 쿠폰이 나오면 이 자리에 가장 먼저 올릴게요.</p>
 <h2 id="hub">공식 게임 허브 일일 보상 (14일)</h2>
 <p>게임듀오 공식 <a href="https://hub.el.gameduo.net/ko" target="_blank" rel="noopener" style="color:var(--sky)">게임 허브</a>에 로그인해서 매일 받는 무료 보상이에요. 받은 보상은 게임 안 우편함으로 와요. 받은 날을 체크해 두면 이 기기에 저장돼요.</p>
 <div class="hubprog"><div><i id="hubbar"></i></div><span id="hubtxt">0 / 14일</span></div>
