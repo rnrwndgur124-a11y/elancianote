@@ -163,6 +163,8 @@ def head(title, desc, path, extra_ld=None, img="/img/hero.jpg"):
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-7676256918707971">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7676256918707971" crossorigin="anonymous"></script>
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#22361d">
 <title>{E(title)}</title>
