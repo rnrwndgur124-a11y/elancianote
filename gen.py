@@ -443,8 +443,10 @@ rwh="".join(f'<div class="box" style="padding:0;overflow:hidden"><img src="/img/
 write(path, head("일랜시아 모바일 쿠폰·게임 허브 일일 보상·사전예약 보상 총정리 | 일랜시아노트","일랜시아 모바일 쿠폰 코드와 사전예약 보상(비눗방울 탈것, 꽃무늬 의상, 성장 도움 세트, 미끼 100개) 정리. 공식 확인된 쿠폰만 올려요.",path,[faq_ld(qas)]) + phero(path,"일랜시아 모바일 쿠폰 · 사전예약 보상","공식 채널에서 확인된 쿠폰만 올려요. 북마크해 두면 새 쿠폰을 가장 빨리 확인할 수 있어요.") + f"""
 <div class="wrap art" id="main"><main>
 <h2>쿠폰 코드</h2>
-<div class="box" style="margin:10px 0;border:2px solid var(--gold)"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-size:1.6em;font-weight:900;letter-spacing:1px;font-family:monospace" id="cpn1">ELOPEN1201</span><button type="button" class="btn sm" onclick="navigator.clipboard.writeText('ELOPEN1201');this.textContent='복사됨 ✓'" style="padding:8px 14px;border-radius:9px;font-weight:800">복사</button><span class="tag" style="background:#e0412f;color:#fff">12/15까지</span></div>
+<div class="box" style="margin:10px 0;border:2px solid var(--gold)"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-size:1.6em;font-weight:900;letter-spacing:1px;font-family:monospace" id="cpn1">ELOPEN1201</span><button type="button" class="btn sm" onclick="navigator.clipboard.writeText('ELOPEN1201');this.textContent='복사됨 ✓'" style="padding:8px 14px;border-radius:9px;font-weight:800">복사</button><span class="tag" style="background:#e0412f;color:#fff" id="cpdd">12/15까지</span><label style="display:flex;gap:6px;align-items:center;font-weight:800;margin-left:auto"><input type="checkbox" id="cpgot" style="width:22px;height:22px">받았어요</label></div>
 <p style="margin:8px 0 0">🎁 <strong>힐링포션(2ml) 200개</strong> · 모든 이용자 · 계정당 1회<br>📍 입력하는 곳: <a href="https://hub.el.gameduo.net" target="_blank" rel="noopener" style="color:var(--sky)"><strong>공식 게임 허브</strong></a> → <strong>코드 교환</strong> (게임 안이 아니에요) → 게임 우편함에서 받기<br><small>출시 하루 만에 애플 앱스토어 매출 2위 기념 쿠폰 · 게임듀오 보도자료 기준</small></p></div>
+<script>(function(){{var e=document.getElementById("cpdd"),d=Math.ceil((new Date("2026-12-15T23:59:59+09:00")-new Date())/864e5);if(e)e.textContent=d>0?"12/15까지 · D-"+d:(d==0?"오늘 마감!":"기간 끝");var c=document.getElementById("cpgot");try{{c.checked=localStorage.getItem("el_cp_ELOPEN1201")=="1"}}catch(x){{}}c.onchange=function(){{try{{localStorage.setItem("el_cp_ELOPEN1201",c.checked?"1":"0")}}catch(x){{}}}}}})();</script>
+<h3>쿠폰 넣는 순서 (1분)</h3><ol><li>위 <b>복사</b> 버튼 누르기</li><li><a href="https://hub.el.gameduo.net" target="_blank" rel="noopener" style="color:var(--sky)">게임 허브</a> 접속 → 게임 계정으로 로그인</li><li><b>코드 교환</b> 메뉴 → 붙여넣기 → 서버·캐릭터 고르고 확인</li><li>게임에 들어가 <b>우편함</b>에서 받기</li></ol>
 <p>허브에 들어간 김에 <b>14일 출석 보상</b>도 같이 받으세요. 새 쿠폰이 나오면 이 자리에 가장 먼저 올릴게요.</p>
 <h2 id="hub">공식 게임 허브 일일 보상 (14일)</h2>
 <p>게임듀오 공식 <a href="https://hub.el.gameduo.net/ko" target="_blank" rel="noopener" style="color:var(--sky)">게임 허브</a>에 로그인해서 매일 받는 무료 보상이에요. 받은 보상은 게임 안 우편함으로 와요. 받은 날을 체크해 두면 이 기기에 저장돼요.</p>
@@ -465,16 +467,27 @@ write(path, head("일랜시아 모바일 쿠폰·게임 허브 일일 보상·�
 
 # ---------- 초보 가이드 ----------
 path="/guide/"; pages.append(path)
-qas=[("일랜시아 모바일 처음에 뭐부터 하나요?","우편함에서 사전예약 보상을 받고, 전투 직업 하나와 생활 직업 하나를 정해 함께 키우는 것을 추천해요."),("자동 사냥이 되나요?","AI 모드로 게임을 꺼도 최대 24시간 자동 사냥이 이어지고, 절전 모드도 있어요."),("하루에 꼭 할 일은?","우편함 확인, 길드 출석, 방랑 상인 확인, 파티 던전 도전을 추천해요.")]
-steps=[("사전예약 · 미니게임","구글 플레이나 앱스토어에서 사전예약하고, 미니게임 '로랜시아 살펴보기'로 마을을 미리 둘러보세요."),("11월 27일 사전 다운로드","출시 당일엔 다운로드가 몰려요. 미리 받아 두면 11시에 바로 접속할 수 있어요."),("캐릭터 사전 생성","모바일에서만 돼요. 서버를 고르고 캐릭터를 만들면 닉네임이 선착순으로 정해져요. 원작에서 쓰던 이름이 있다면 서두르세요."),("12월 1일 오전 11시 접속","안드로이드, iOS, PC 런처가 동시에 열려요. 접속 대기열이 생길 수 있어요."),("우편함 먼저","비눗방울 탈것, 꽃무늬 의상, 초반 성장 도움 세트, 미끼 100개를 챙기세요."),("직업 정하기","직업 추천을 참고해 전투 직업 하나, 생활 직업 하나를 정해 두세요.")]
-st="".join(f'<li><b>{a}</b><p>{b}</p></li>' for a,b in steps)
-write(path, head("일랜시아 모바일 초보 가이드: 첫날 할 일·육성 순서 | 일랜시아노트","일랜시아 모바일 처음 시작하는 법. 사전 다운로드부터 첫 접속, 보상 받기, 직업 고르기, 매일 할 일, AI 모드까지 초보 가이드.",path,[faq_ld(qas)]) + phero(path,"일랜시아 모바일 초보 가이드","출시 전날부터 첫 접속, 매일 할 일까지 순서대로 정리했어요.") + f"""
+qas=[("일랜시아 모바일 처음에 뭐부터 하나요?","우편함 보상과 쿠폰(ELOPEN1201)부터 받고, 메인 퀘스트를 따라가며 무기 어빌리티 15에서 바로 전직하세요. 그다음 시간제 사냥터 1시간, 잘 때 AI 모드가 기본 루틴이에요."),("전직은 언제 하나요?","무기 어빌리티 15(생활은 5)가 되면 바로 전직 버튼을 누르세요. 안 누르면 경험치가 멈추고 숙련 포인트가 쌓이지 않아요."),("자동 사냥이 되나요?","AI 모드로 게임을 꺼도 최대 24시간 자동 사냥이 이어져요. 물약은 체력 20% 이하 자동 사용으로 두세요."),("하루에 꼭 할 일은?","우편함, 게임 허브 출석, 시간제 사냥터(매일 05:00 초기화), 일일 의뢰(09:00 초기화), 미끼 200개 구매, 필드 보스 시간 확인, 잘 때 AI 모드예요.")]
+GS=[("우편함 · 쿠폰 받기","우편함에서 사전예약 보상 4종을 받고, 게임 허브 '코드 교환'에 쿠폰 <strong>ELOPEN1201</strong>(힐링포션 200개, 12/15까지)을 넣으세요.","/coupon/","쿠폰 받는 법"),
+("탈것 '비눗방울' 장착","이동이 확 빨라져요. 가방에서 바로 장착하세요.","/collect/","탈것·펫 도감"),
+("직업 정하기","혼자 키우면 궁사, 파티에 바로 끼고 싶으면 악사·검사가 무난해요. 모르겠으면 테스트로 3문제 만에 골라요.","/test/","직업 테스트"),
+("메인 퀘스트 따라가기","마을·사냥터 위치를 자연스럽게 익혀요. 마을 안 이동과 완료 보고 순간이동은 무료예요.","/map/","사냥터 지도"),
+("어빌리티 15 → 바로 전직","가장 중요해요. 안 누르면 경험치가 멈추고 숙련(JP)이 안 쌓여요.","/ability/","전직 조건"),
+("숙련(JP) 찍기","직업 레벨이 오르면 JP가 생겨요. 직업별 추천 순서대로 찍으세요.","/mastery/","직업 숙련 추천"),
+("루카의 사냥 시험","초반에 가장 많이 막히는 곳. 버프 물약 + 손 조작으로 깨고, 안 되면 AI 모드로 키운 뒤 다시.","/quests/#luka","깨는 법"),
+("시간제 사냥터 1시간","하수도·숲은 매일 05:00 초기화. 일반 필드보다 경험치·재료가 훨씬 많아요.","/growth/#timed","시간제 8곳"),
+("잘 때 AI 모드","게임을 꺼도 최대 24시간 사냥. 내 전투력보다 300 낮은 곳에 세워 두세요.","/growth/#hunt","내 전투력 사냥터"),
+("낚시 · 수집 시작","낚싯대는 파란 느낌표 퀘스트로 무료. 잡은 물고기와 장비를 수집에 넣으면 능력치가 영구로 올라요.","/fishing/","낚시 공략")]
+st="".join(f'<label class="box gstep" style="display:flex;gap:12px;align-items:flex-start;margin:8px 0;cursor:pointer"><input type="checkbox" data-g="g{i}" style="width:24px;height:24px;flex:none;margin-top:2px"><span style="flex:1"><strong style="font-size:1.08em">{i+1}. {a}</strong><br>{b}<br><a href="{u}" style="color:var(--sky);font-weight:700">{l} ›</a></span></label>' for i,(a,b,u,l) in enumerate(GS))
+write(path, head("일랜시아 모바일 초보 가이드: 첫날 할 일 10단계·전직·루카 시험·AI 모드 | 일랜시아노트","일랜시아 모바일 처음 시작하는 법 10단계. 우편함·쿠폰 받기, 직업 고르기, 어빌리티 15 전직, 숙련 찍기, 루카의 사냥 시험, 시간제 사냥터, AI 모드, 낚시·수집까지 체크하며 따라 하기.",path,[faq_ld(qas)]) + phero(path,"일랜시아 모바일 초보 가이드","처음이라면 이 10단계만 체크하며 따라 하세요.") + f"""
 <div class="wrap art" id="main"><main>
-<h2>첫날 순서</h2><ol class="steps">{st}</ol>
-<h2>매일 할 일</h2><ul><li>우편함 확인 (던전 보상도 우편으로 와요)</li><li>길드 출석 · 길드 연구 · 길드 상점</li><li>방랑 상인 찾기 (파는 물건이 매일 바뀌어요)</li><li>파티 던전 도전 (난이도 1~10단계)</li><li>생활 직업 숙련도 올리기</li></ul>
-<p>체크리스트는 <a href="/#todo" style="color:var(--sky)">오늘의 숙제</a>에서 쓸 수 있어요. 날짜가 바뀌면 자동으로 초기화돼요.</p>
-<h2>모바일 편의 기능</h2><div class="grid2c"><div class="box"><b>AI 모드</b><p>게임을 꺼도 최대 24시간 자동 사냥이 이어져요.</p></div><div class="box"><b>절전 모드</b><p>켜 둔 채로 배터리를 아낄 수 있어요.</p></div></div>
+<div class="note2" id="gprog" style="margin:4px 0 10px;font-size:1.05em"></div>
+<h2 id="first">첫날 10단계 (체크하며 따라 하기)</h2>{st}
+<h2 id="daily">매일 할 일</h2><ul><li><b>05:00</b> 시간제 사냥터 초기화 → 하수도·숲 1시간씩</li><li><b>09:00</b> 일일 의뢰판 초기화 → 하루 3번 수락, 무료 새로고침 2번</li><li>우편함 · 게임 허브 출석 보상</li><li>가토고에게 미끼 200개 사기 → <a href="/fishing/" style="color:var(--sky)">낚시</a></li><li>필드 보스 시간 확인 → <a href="/boss/" style="color:var(--sky)">보스 시간표</a></li><li>길드 출석 · 방랑 상인 찾기 · 파티 던전</li><li>잘 때 AI 모드 켜기</li></ul>
+<p>매일 체크는 <a href="/#todo" style="color:var(--sky)">오늘의 숙제</a>에서 할 수 있어요. 날짜가 바뀌면 자동으로 초기화돼요.</p>
+<h2 id="mistake">초보가 많이 하는 실수 5가지</h2><ol><li><b>전직 버튼을 안 누름</b> → 어빌리티 15에서 경험치가 멈춰요</li><li><b>딱딱한 감자를 팔아 버림</b> → 방랑 상인 퀘스트가 막혀요</li><li><b>장비를 상점에 팔아 버림</b> → 수집에 넣으면 능력치가 영구로 올라요</li><li><b>너무 높은 사냥터에 AI 모드</b> → 빗나감과 물약만 늘어요. 1~2방에 잡히는 곳으로</li><li><b>쿠폰을 게임 안에서 찾음</b> → 쿠폰은 게임 허브 '코드 교환'에 넣어요</li></ol>
 <h2>자주 묻는 질문</h2>{faq_html(qas)}
+<script>(function(){{var K="el_guide",S={{}};try{{S=JSON.parse(localStorage.getItem(K)||"{{}}")}}catch(e){{}}var B=document.querySelectorAll("[data-g]");function up(){{var n=0;B.forEach(function(b){{if(b.checked)n++}});var nx=[].find.call(B,function(b){{return!b.checked}});document.getElementById("gprog").innerHTML="✅ 초보 단계 <b>"+n+" / "+B.length+"</b> 완료"+(nx?" · 다음: <strong>"+nx.parentNode.querySelector("strong").textContent+"</strong>":" 🎉 초보 졸업! → <a href=\'/growth/\' style=\'color:var(--sky)\'>육성 공략</a>")}}B.forEach(function(b){{b.checked=!!S[b.dataset.g];b.onchange=function(){{S[b.dataset.g]=b.checked?1:0;try{{localStorage.setItem(K,JSON.stringify(S))}}catch(e){{}}up()}}}});up()}})();</script>
 <div class="share"><span>도움이 됐다면 같이 하는 친구에게 공유해 주세요</span><button type="button" data-share="native">공유하기</button><button type="button" data-share="copy">링크 복사</button></div></main>{SIDE}</div>""" + FOOT)
 
 # ---------- 원작 비교 ----------
