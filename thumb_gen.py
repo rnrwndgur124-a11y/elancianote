@@ -109,7 +109,12 @@ title(im,"제작 재료표","82종 원재료 계산");save(im,"craft")
 im=bg("gallery/fishing.webp",dark=0.5,pos=0.5);d=ImageDraw.Draw(im)
 for i,k in enumerate([12,87,63]):icon(im,k,110,(470+i*105,60+i*30))
 chip(d,(36,30),"낚시터 7곳 · 미끼 200개",bgc=(31,138,76));title(im,"낚시 공략","낚싯대 받기 → 자연인");save(im,"fishing")
+# 14 map
+im=bg("events/map_town.webp",dark=0.6,pos=0.35);d=ImageDraw.Draw(im)
+for i,(n,t) in enumerate([("사냥터 순서","초반 → 후반"),("순간이동","비용 한눈에"),("상인 위치","마을별 정리")]):
+    y=40+i*78;d.rounded_rectangle((420,y,770,y+64),radius=14,fill=(14,18,36,235),outline=(230,185,90),width=3);d.text((442,y+32),n,font=F(28),fill="white",anchor="lm");d.text((752,y+32),t,font=F(24),fill=(255,214,120),anchor="rm")
+chip(d,(36,30),"로랜시아 지도",bgc=(31,138,76));title(im,"지도 · 사냥터 위치","순간이동 · 상인");save(im,"map")
 # og 1200x630
-for n in ["coupon","guide","recommend","mastery","quests","boss","growth","avatar","shop","events","collect","craft","fishing"]:
+for n in ["coupon","guide","recommend","mastery","quests","boss","growth","avatar","shop","events","collect","craft","fishing","map"]:
     im=Image.open(OUT+n+".webp").convert("RGB").resize((1200,750),Image.LANCZOS).crop((0,60,1200,690))
     os.makedirs(R+"og",exist_ok=True);im.save(R+"og/"+n+".jpg",quality=85)

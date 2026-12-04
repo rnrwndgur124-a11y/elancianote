@@ -1,4 +1,4 @@
-/events/
+/precreate/
 /backup/
 /glossary/
 /faq/
