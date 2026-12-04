@@ -1,8 +1,3 @@
-/monsters/
-/craft/
-/wardrobe/
-/ability/
-/shop/
 /events/
 /backup/
 /glossary/
