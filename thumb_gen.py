@@ -114,7 +114,18 @@ im=bg("events/map_town.webp",dark=0.6,pos=0.35);d=ImageDraw.Draw(im)
 for i,(n,t) in enumerate([("사냥터 순서","초반 → 후반"),("순간이동","비용 한눈에"),("상인 위치","마을별 정리")]):
     y=40+i*78;d.rounded_rectangle((420,y,770,y+64),radius=14,fill=(14,18,36,235),outline=(230,185,90),width=3);d.text((442,y+32),n,font=F(28),fill="white",anchor="lm");d.text((752,y+32),t,font=F(24),fill=(255,214,120),anchor="rm")
 chip(d,(36,30),"로랜시아 지도",bgc=(31,138,76));title(im,"지도 · 사냥터 위치","순간이동 · 상인");save(im,"map")
+
+# 15 mainquest
+im=bg("content/quest.webp",dark=0.6,pos=0.4);d=ImageDraw.Draw(im)
+for i,(n,t) in enumerate([("33 · 44번","스킬 상자"),("38번","방어구 상자"),("42 · 46번","무기 상자")]):
+    y=40+i*78;d.rounded_rectangle((420,y,770,y+64),radius=14,fill=(14,18,36,235),outline=(230,185,90),width=3);d.text((442,y+32),n,font=F(28),fill="white",anchor="lm");d.text((752,y+32),t,font=F(26),fill=(255,214,120),anchor="rm")
+chip(d,(36,30),"받으면 체크",bgc=(31,138,76));title(im,"메인 퀘스트 보상","선택 상자 · 길드 창설");save(im,"mainquest")
+# 16 review
+im=bg("gallery/lorencia.webp",dark=0.7,pos=0.4);d=ImageDraw.Draw(im)
+for i,(n,t,c) in enumerate([("좋은 점","추억 · AI 모드",(31,138,76)),("아쉬운 점","과금 · PC",(224,65,47)),("구글 평점","4.4",(200,150,62))]):
+    y=40+i*78;d.rounded_rectangle((420,y,770,y+64),radius=14,fill=(14,18,36,235),outline=c,width=4);d.text((442,y+32),n,font=F(28),fill="white",anchor="lm");d.text((752,y+32),t,font=F(26),fill=(255,214,120),anchor="rm")
+chip(d,(36,30),"첫 주 반응 정리");title(im,"평가 · 후기","할 만한가? 한 번에");save(im,"review")
 # og 1200x630
-for n in ["coupon","guide","recommend","mastery","quests","boss","growth","avatar","shop","events","collect","craft","fishing","map"]:
+for n in ["coupon","guide","recommend","mastery","quests","boss","growth","avatar","shop","events","collect","craft","fishing","map","mainquest","review"]:
     im=Image.open(OUT+n+".webp").convert("RGB").resize((1200,750),Image.LANCZOS).crop((0,60,1200,690))
     os.makedirs(R+"og",exist_ok=True);im.save(R+"og/"+n+".jpg",quality=85)
