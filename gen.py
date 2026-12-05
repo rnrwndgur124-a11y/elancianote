@@ -323,6 +323,16 @@ def _skills(slug):
     rows="".join('<tr><td><b style="color:%s">%s</b></td><td>%s</td><td>%s</td><td>%s</td></tr>'%(_GC.get(g,"#555"),n,g,(a or "확인 중"),(b or "확인 중")) for n,g,a,b in L)
     return '<h2 id="skills">%s 스킬 (스킬북 %d종)</h2><p>게임 스킬북 화면에서 확인한 값이에요. 스킬북을 II · III 단계로 올리면 효과가 커져요. 필요한 재료는 <a href="/skillbook/" style="color:var(--sky)">스킬북 계산기</a>에서 바로 계산돼요.</p><div class="tbl"><table><thead><tr><th>스킬</th><th>등급</th><th>II 효과</th><th>III 효과</th></tr></thead><tbody>%s</tbody></table></div>'%(_KR[slug],len(L),rows)
 _LIFE={"angler":[("/map/#fish","낚시터 7곳 입장 조건"),("/collect/","낚시 수집 167개 (물고기별 효과)"),("/lifecraft/","요리 재료로 쓰는 물고기")],"miner":[("/lifecraft/","원석 → 보석 세공 재료"),("/craft/#calc","주괴 → 무기 재료 계산기"),("/map/","광부의 능선 위치")],"blacksmith":[("/craft/","무기 제작 재료표 82종"),("/craft/#rev","재료로 찾기"),("/craft/#calc","원재료 계산기")],"tailor":[("/craft/#a0","방어구(모자·상의·하의·신발) 재료"),("/craft/#mat","비단·고급 가죽 만드는 법"),("/wardrobe/","의상실 보너스")],"carpenter":[("/craft/#w4","창 · 활 · 방패 재료"),("/craft/#mat","가공목 만드는 법"),("/craft/#calc","원재료 계산기")],"jeweler":[("/lifecraft/","보석 세공 12종 (테스시온~다니온)"),("/lifecraft/","보석 계산기")],"alchemist":[("/lifecraft/","마나 포션 1~6ml"),("/lifecraft/","별의 영혼 · 별의 정수")],"stylist":[("/avatar/","코디 시뮬레이터 (모자·상의·하의·신발)"),("/wardrobe/","의상실 등록 보너스")]}
+_LIFEX={"miner":'<h2 id="mine">광산 · 채광 한눈에 (12/5 정리)</h2><div class="tbl"><table><thead><tr><th>궁금한 것</th><th>정리</th></tr></thead><tbody>'
+ '<tr><td><b>시작하는 법</b></td><td>발굴 어빌리티가 1이 되면 <b>\'광부의 자격\'</b> 퀘스트로 곡괭이(미너스의 픽액스)를 받아요. 사전예약 보상의 초반 성장 도움 세트로도 바로 시작할 수 있어요.</td></tr>'
+ '<tr><td><b>어디서 캐나</b></td><td>로랜시아 <b>광부의 능선</b> 근처 동굴. 메뉴 이동 목록에는 낚시터만 있으니 직접 걸어가야 해요. 자동 채광이 되지만 <b>PvP 가능 구역</b>이라 주변을 살피세요 → <a href="/map/" style="color:var(--sky)">지도</a></td></tr>'
+ '<tr><td><b>시간제 광산 2곳</b></td><td><b>로랜시아 광산</b>(채광 전용) · <b>에필로리아 광산</b>(상위 채광). 기본 이용 시간 7시간, <b>매주 월요일 05:00</b>에 초기화 → <a href="/growth/#timed" style="color:var(--sky)">시간제 던전 전체</a></td></tr>'
+ '<tr><td><b>시간 더 쓰려면</b></td><td><b>광산 이용권</b>: 마일리지 교환소 500 마일리지 · 주 6회까지 → <a href="/shop/" style="color:var(--sky)">마일리지 교환소</a>. 출석 이벤트 보상에도 들어 있어요 → <a href="/events/" style="color:var(--sky)">이벤트</a></td></tr>'
+ '<tr><td><b>무엇이 나오나</b></td><td>구리 · 철 · 금 광맥에서 원석과 발굴 경험치. <b>깊은 층일수록 금광맥</b>이 많아요(공식 소개).</td></tr>'
+ '<tr><td><b>광산 안 몬스터</b></td><td>로랜시아 광산 지하에는 좀비 · 이상한 좀비가 나와요 → <a href="/monsters/" style="color:var(--sky)">몬스터 도감</a></td></tr>'
+ '<tr><td><b>캔 걸 어디에</b></td><td>원석은 세공사가 보석으로 다듬어요(원석은 길드 던전·퀘스트에서도 나와요) → <a href="/lifecraft/" style="color:var(--sky)">보석 세공 12종</a></td></tr>'
+ '</tbody></table></div><div class="note2">⏰ 월요일 05:00에 광산 시간이 다시 차니, 일요일까지 남은 시간을 다 쓰는 게 이득이에요.</div>'}
+_LIFEQ={"miner":[("일랜시아 모바일 광산은 언제 초기화되나요?","로랜시아 광산과 에필로리아 광산 모두 매주 월요일 05:00에 초기화되고, 기본 이용 시간은 7시간이에요. 더 쓰려면 광산 이용권(마일리지 500, 주 6회)을 써요."),("광산(채광)은 어디서 하나요?","로랜시아 광부의 능선 근처 동굴에서 해요. 발굴 어빌리티 1이 되면 '광부의 자격' 퀘스트로 곡괭이를 받아요. PvP 가능 구역이라 주의하세요.")]}
 def _life(slug):
     L=_LIFE.get(slug)
     if not L: return ""
@@ -361,7 +371,10 @@ for idx,(j,kind) in enumerate(allj):
         title = f"일랜시아 모바일 {n} 생활 직업 정보 | {j['role']} | 일랜시아노트"
         desc = f"일랜시아 모바일 생활 직업 {n}: {j['one']} 하는 일, 연계되는 직업, 시작 팁 정리."
         qas = [(f"일랜시아 모바일 {n}은 무엇을 하나요?", j["one"] + " " + j["style"]),
-               (f"{n}과 함께 키우면 좋은 직업은?", j["link"])]
+               (f"{n}과 함께 키우면 좋은 직업은?", j["link"])] + _LIFEQ.get(j["slug"],[])
+        if j["slug"]=="miner":
+            title = "일랜시아 모바일 광산·채광 총정리: 광부 시작법·시간제 광산 초기화·광산 이용권 | 일랜시아노트"
+            desc = "일랜시아 모바일 광산 정리. 광부의 자격 퀘스트로 곡괭이 받기, 광부의 능선 채광(PvP 주의), 로랜시아·에필로리아 광산 매주 월 05:00 초기화, 광산 이용권, 원석 쓰는 곳."
         body = f"""
 <div class="jobhead"><img src="{pic}" alt="일랜시아 모바일 {n}"><div>
 <dl><dt>분류</dt><dd>생활 직업 · {j['role']}</dd><dt>도구</dt><dd>{j['weapon']}</dd></dl>
@@ -370,6 +383,7 @@ for idx,(j,kind) in enumerate(allj):
 <h2>하는 일</h2><p>{E(j['style'])}</p>
 <h2>연계와 시작 팁</h2><p>{E(j['link'])}</p>
 <p>목표 숙련도까지 며칠이 걸릴지는 <a href="/#calc" style="color:var(--sky)">생활 직업 목표 계산기</a>로 미리 계산해 보세요.</p>
+{_LIFEX.get(j['slug'],'')}
 {_life(j['slug'])}
 <h2>자주 묻는 질문</h2>{faq_html(qas)}"""
     prev = allj[idx-1][0]; nxt = allj[(idx+1) % len(allj)][0]

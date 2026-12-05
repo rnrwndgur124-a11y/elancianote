@@ -1,4 +1,3 @@
-/backup/
-/glossary/
 /faq/
 /recommend/
+/jobs/miner/
