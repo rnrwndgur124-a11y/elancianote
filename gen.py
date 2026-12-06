@@ -96,7 +96,7 @@ LIFE = [
        link="사냥에 필요한 포션을 직접 만들 수 있어서 전투 직업과 함께 키우기 좋아요."),
 ]
 
-NAV = [("/quests/","히든 퀘스트"),("/growth/","사냥터·육성"),("/coupon/","쿠폰·보상"),("/mastery/","직업 숙련"),("/guide/","초보 가이드"),("/mainquest/","메인 퀘스트 보상"),("/map/","사냥터 지도"),("/avatar/","코디"),("/recommend/","직업 추천"),("/jobs/","직업 도감"),("/events/","이벤트"),("/boss/","보스 시간표"),("/collect/","수집"),("/items/","아이템 도감"),("/review/","평가·후기"),("/faq/","FAQ")]
+NAV = [("/quests/","히든 퀘스트"),("/growth/","사냥터·육성"),("/mastery/","직업 숙련"),("/coupon/","쿠폰·보상"),("/guide/","초보 가이드"),("/mainquest/","메인 퀘스트 보상"),("/map/","사냥터 지도"),("/avatar/","코디"),("/recommend/","직업 추천"),("/jobs/","직업 도감"),("/events/","이벤트"),("/boss/","보스 시간표"),("/collect/","수집"),("/items/","아이템 도감"),("/review/","평가·후기"),("/faq/","FAQ")]
 
 PAGE_CSS_BASE = """
 .crumb{font-size:13px;color:var(--dim);margin:0 0 10px}.crumb a{color:var(--sub)}.crumb a:hover{color:var(--ink)}
