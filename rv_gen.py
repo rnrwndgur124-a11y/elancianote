@@ -13,7 +13,7 @@ RVB=TCSS+'''<p>2026년 12월 1일 출시 후 첫 주, <strong>숫자</strong>와
 <tr><td>사전예약</td><td>약 5주 만에 <strong>30만 명</strong> 넘음</td></tr>
 <tr><td>사전 다운로드</td><td>애플 앱스토어 <strong>무료 게임 1위</strong></td></tr>
 <tr><td>출시 다음 날</td><td>애플 앱스토어 <strong>매출 2위</strong> (게임듀오 발표)</td></tr>
-<tr><td>서버</td><td>처음 12개 → 사전 생성 16시간 만에 마감 → <strong>20개</strong>로 늘림, 12월 8일 신규 서버 <a href="/precreate/" style="color:var(--sky)">크투</a></td></tr>
+<tr><td>서버</td><td>처음 12개 → 사전 생성 16시간 만에 마감 → <strong>20개</strong>로 늘림, 12월 8일 신규 서버 <a href="/precreate/" style="color:var(--sky)">크투가</a></td></tr>
 <tr><td>구글 플레이</td><td>평점 <strong>4.4</strong> · 다운로드 10만+ · 리뷰 4천여 개</td></tr>
 <tr><td>첫 업데이트</td><td>12월 3일: 파티 던전 개편 · 반복 업적 추가 · 버그 수정</td></tr>
 </tbody></table></div>
